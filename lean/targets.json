@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101716-3A9D-FourRegularGraphWithEvenCycleDecompositionIndexAtLeastFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite connected simple undirected graph $G$ in which every vertex has degree $4$, such that $G$ admits an even cycle decomposition and its even cycle decomposition index satisfies $\\operatorname{ecd}(G)\\ge 4$? Equivalently, the same graph must have an even cycle decomposition, but no such decomposition can be colored from a palette of $3$ colors under the rule below.",
+          "title": "Even cycle decomposition index of four-regular graphs (Diko and Mazák, Question Two)",
+          "value": "The question asks whether the existence of an even cycle decomposition in a four-regular graph can still force four or more colors, regardless of how the edges are decomposed into even cycles."
+        },
+        "zh": {
+          "statement": "是否存在有限连通的简单无向图 $G$，使每个顶点的度数都为 $4$，且 $G$ 有偶圈分解，其偶圈分解指数满足 $\\operatorname{ecd}(G)\\ge 4$？等价地，同一个图须有偶圈分解，且任何一个偶圈分解都不能按下述规则用 $3$ 种颜色着色。",
+          "title": "四正则图的偶圈分解指数（Diko 与 Mazák，问题二）",
+          "value": "本题问的是，四正则图在有偶圈分解的情况下，是否仍可能无论怎样选取分解都至少需要四种颜色。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alex Diko",
+          "Ján Mazák"
+        ],
+        "locator": "Section Four, page nine, Question Two, the four-regular case. Definitions and conventions are in Section One, pages one and two. 第四节第九页问题二的四正则子问。定义和约定见第一节第一页和第二页。",
+        "path": "README.md",
+        "prior_credit": "Alex Diko and Ján Mazák posed the question in their paper Even cycle decompositions of small regular graphs. 本子问由 Alex Diko 与 Ján Mazák 在《小规模正则图的偶圈分解》中提出。",
+        "revision": "721d50b258ac489d12e11b2db82be29dac666527",
+        "sha256": "31c6bada28f81a4d1d74faf75b090e5269e975c8d6839c5ca298219a0ecc1651"
+      },
+      "state": "preparing",
+      "target_digest": "7b392016384ae36797d515fa6d713972a2c614f414e5ef067a82d6eba1355ac6"
+    }
+  }
 }
