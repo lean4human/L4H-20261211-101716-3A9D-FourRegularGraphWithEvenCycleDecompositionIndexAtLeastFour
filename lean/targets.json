@@ -24,6 +24,30 @@
           "value": "本题问的是，四正则图在有偶圈分解的情况下，是否仍可能无论怎样选取分解都至少需要四种颜色。"
         }
       },
+      "review": {
+        "boundary_cases": "Length two is excluded for simple cycles. Connectedness and degree four exclude the empty graph. Unused colors are permitted.",
+        "correspondence": {
+          "conclusion": "The least available palette size across the graph’s even cycle decompositions is at least four. This holds precisely when none admits a three-color palette.",
+          "correspondence": "A finite graph can be relabeled on a finite index type. Injective cyclic words recover simple cycles and symmetric adjacency matches each undirected edge. Finite color functions permit unused colors.",
+          "definitions": "A finite family of even simple cycles partitions all graph edges. Each cycle takes one color, and distinct cycles of each color have disjoint vertex sets.",
+          "hypotheses": "The graph is finite, connected, simple, undirected, and has exactly four neighbors per vertex. The same graph must admit an even cycle decomposition.",
+          "reviewer": "site-review-o1aOAPFmOSVeh9zAXI_M1yqWSGZboZrU5M575c6gAjo",
+          "scope": "The four-regular and six-regular arms have separate witnesses. The census and index-three examples cover limited ranges. The question requires a decomposition with finite index.",
+          "source_statement": "Question Two on page nine pairs regular degree four with index at least four. The frozen statement registers this arm as an existential proposition."
+        },
+        "dependencies": "The definition uses finite simple graphs from Mathlib. The palette equivalence follows from unused colors and finiteness of the cycle family.",
+        "domains": "The vertex set and cycle family are finite. Cycle lengths and palette sizes are natural numbers. The adjacency instance permits counting neighbors.",
+        "evidence": {
+          "audit_sha256": "27db4ead7f7ea6cb28ac6e57422ce827c9b3442d716df46f7d2f25c66d9ed3b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2f5c7bef5f27651d3b459d4eb2631c3a093321b9b2debcff6fb22c56caa6988"
+        },
+        "nonvacuity": "A graph without a decomposition fails the existence requirement. A decomposition using four colors may coexist with another decomposition using fewer colors.",
+        "preparer": "site-publication-721d50b258ac489d12e11b2db82be29dac666527",
+        "reviewer": "site-review-o1aOAPFmOSVeh9zAXI_M1yqWSGZboZrU5M575c6gAjo",
+        "source_sha256": "31c6bada28f81a4d1d74faf75b090e5269e975c8d6839c5ca298219a0ecc1651",
+        "target_digest": "7b392016384ae36797d515fa6d713972a2c614f414e5ef067a82d6eba1355ac6"
+      },
       "source": {
         "authors": [
           "Alex Diko",
@@ -35,7 +59,7 @@
         "revision": "721d50b258ac489d12e11b2db82be29dac666527",
         "sha256": "31c6bada28f81a4d1d74faf75b090e5269e975c8d6839c5ca298219a0ecc1651"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b392016384ae36797d515fa6d713972a2c614f414e5ef067a82d6eba1355ac6"
     }
   }

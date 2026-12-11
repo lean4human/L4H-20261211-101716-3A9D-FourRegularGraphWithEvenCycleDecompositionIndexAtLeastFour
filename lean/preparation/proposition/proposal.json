@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a finite connected simple undirected graph $G$ in which every vertex has degree $4$",
+      "id": "connected-four-regular-witness",
+      "lean_fragment": "  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (decAdj : DecidableRel G.Adj),\n    letI : DecidableRel G.Adj := decAdj\n    G.Connected ∧\n      (∀ v : Fin n, (G.neighborFinset v).card = 4) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "simple cycles of even length",
+      "id": "even-simple-cycle",
+      "lean_fragment": "        let usesEdge : Fin m → Fin n → Fin n → Prop :=\n          fun i u v =>\n            ∃ a b : Fin (cycleLength i),\n              b.val = (a.val + 1) % cycleLength i ∧\n                ((vertex i a = u ∧ vertex i b = v) ∨\n                  (vertex i a = v ∧ vertex i b = u))\n        (∀ i : Fin m,\n          4 ≤ cycleLength i ∧ Even (cycleLength i) ∧ Function.Injective (vertex i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "partitions the entire edge set of $G$ into simple cycles of even length. The cycles may meet at vertices.",
+      "id": "partition-of-all-edges",
+      "lean_fragment": "        (∀ u v : Fin n, G.Adj u v ↔ ∃ i : Fin m, usesEdge i u v) ∧\n        (∀ (i j : Fin m) (u v : Fin n), usesEdge i u v → usesEdge j u v → i = j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $k$-color even cycle decomposition assigns each cycle one of $k$ colors",
+      "id": "palette-assignment",
+      "lean_fragment": "  let hasDecomposition : (n : ℕ) → SimpleGraph (Fin n) → ℕ → Prop :=\n    fun n G k =>\n      ∃ (m : ℕ) (cycleLength : Fin m → ℕ)\n        (vertex : (i : Fin m) → Fin (cycleLength i) → Fin n)\n        (color : Fin m → Fin k),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any two distinct cycles of the same color have disjoint vertex sets",
+      "id": "same-color-vertex-disjointness",
+      "lean_fragment": "        (∀ (i j : Fin m), i ≠ j → color i = color j →\n          ∀ (a : Fin (cycleLength i)) (b : Fin (cycleLength j)), vertex i a ≠ vertex j b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the same graph must have an even cycle decomposition",
+      "id": "decomposition-exists",
+      "lean_fragment": "      (∃ k : ℕ, hasDecomposition n G k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no such decomposition can be colored from a palette of $3$ colors under the rule below.",
+      "id": "minimum-at-least-four",
+      "lean_fragment": "      (∃ k : ℕ, hasDecomposition n G k) ∧\n      ¬ hasDecomposition n G 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-721d50b258ac489d12e11b2db82be29dac666527",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement isolates the four-regular arm of Question Two. It requires an even cycle decomposition and excludes every three-color decomposition of the same graph.",
+      "credit": "Alex Diko and Ján Mazák posed Question Two in Even cycle decompositions of small regular graphs. The first arXiv version contains the question on page nine and its definitions on pages one and two.",
+      "motivation": "The census found that every simple four-regular graph of order at most twenty with an even cycle decomposition has one with at most three colors. The question asks whether a finite graph can force a fourth color across every decomposition.",
+      "statement": "Does there exist a finite connected simple undirected graph $G$ in which every vertex has degree $4$, such that $G$ admits an even cycle decomposition and its even cycle decomposition index satisfies $\\operatorname{ecd}(G)\\ge 4$? Equivalently, the same graph must have an even cycle decomposition, but no such decomposition can be colored from a palette of $3$ colors under the rule below.",
+      "title": "Even cycle decomposition index of four-regular graphs (Diko and Mazák, Question Two)"
+    },
+    "zh": {
+      "contribution": "形式化单独陈述问题二的四正则子问，要求同一个图确实有偶圈分解，并排除它的所有三色偶圈分解，从而刻画有限指数至少为四。",
+      "credit": "本子问由 Alex Diko 与 Ján Mazák 在《小规模正则图的偶圈分解》中提出。预印本第一版第九页给出问题二，第一页和第二页给出相关定义。",
+      "motivation": "论文普查中，二十阶以内凡有偶圈分解的四正则简单图，都能用至多三种颜色分解。作者追问是否有有限图在每一种偶圈分解中都至少需要四种颜色。",
+      "statement": "是否存在有限连通的简单无向图 $G$，使每个顶点的度数都为 $4$，且 $G$ 有偶圈分解，其偶圈分解指数满足 $\\operatorname{ecd}(G)\\ge 4$？等价地，同一个图须有偶圈分解，且任何一个偶圈分解都不能按下述规则用 $3$ 种颜色着色。",
+      "title": "四正则图的偶圈分解指数（Diko 与 Mazák，问题二）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101716-3A9D-FourRegularGraphWithEvenCycleDecompositionIndexAtLeastFour",
+  "review_scope": {
+    "boundary_cases": "Length two is excluded for simple cycles. Connectedness and degree four exclude the empty graph. Unused colors are permitted.",
+    "correspondence": {
+      "conclusion": "The least available palette size across the graph’s even cycle decompositions is at least four. This holds precisely when none admits a three-color palette.",
+      "correspondence": "A finite graph can be relabeled on a finite index type. Injective cyclic words recover simple cycles and symmetric adjacency matches each undirected edge. Finite color functions permit unused colors.",
+      "definitions": "A finite family of even simple cycles partitions all graph edges. Each cycle takes one color, and distinct cycles of each color have disjoint vertex sets.",
+      "hypotheses": "The graph is finite, connected, simple, undirected, and has exactly four neighbors per vertex. The same graph must admit an even cycle decomposition.",
+      "reviewer": "site-review-o1aOAPFmOSVeh9zAXI_M1yqWSGZboZrU5M575c6gAjo",
+      "scope": "The four-regular and six-regular arms have separate witnesses. The census and index-three examples cover limited ranges. The question requires a decomposition with finite index.",
+      "source_statement": "Question Two on page nine pairs regular degree four with index at least four. The frozen statement registers this arm as an existential proposition."
+    },
+    "dependencies": "The definition uses finite simple graphs from Mathlib. The palette equivalence follows from unused colors and finiteness of the cycle family.",
+    "domains": "The vertex set and cycle family are finite. Cycle lengths and palette sizes are natural numbers. The adjacency instance permits counting neighbors.",
+    "nonvacuity": "A graph without a decomposition fails the existence requirement. A decomposition using four colors may coexist with another decomposition using fewer colors.",
+    "preparer": "site-publication-721d50b258ac489d12e11b2db82be29dac666527",
+    "reviewer": "site-review-o1aOAPFmOSVeh9zAXI_M1yqWSGZboZrU5M575c6gAjo",
+    "source_sha256": "31c6bada28f81a4d1d74faf75b090e5269e975c8d6839c5ca298219a0ecc1651",
+    "target_digest": "7b392016384ae36797d515fa6d713972a2c614f414e5ef067a82d6eba1355ac6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex Diko",
+      "Ján Mazák"
+    ],
+    "locator": "Section Four, page nine, Question Two, the four-regular case. Definitions and conventions are in Section One, pages one and two. 第四节第九页问题二的四正则子问。定义和约定见第一节第一页和第二页。",
+    "path": "README.md",
+    "prior_credit": "Alex Diko and Ján Mazák posed the question in their paper Even cycle decompositions of small regular graphs. 本子问由 Alex Diko 与 Ján Mazák 在《小规模正则图的偶圈分解》中提出。",
+    "revision": "721d50b258ac489d12e11b2db82be29dac666527",
+    "sha256": "31c6bada28f81a4d1d74faf75b090e5269e975c8d6839c5ca298219a0ecc1651"
+  },
+  "source_digest": "31c6bada28f81a4d1d74faf75b090e5269e975c8d6839c5ca298219a0ecc1651",
+  "sources": {
+    "README.md": {
+      "sha256": "31c6bada28f81a4d1d74faf75b090e5269e975c8d6839c5ca298219a0ecc1651"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hasDecomposition : (n : ℕ) → SimpleGraph (Fin n) → ℕ → Prop :=\n    fun n G k =>\n      ∃ (m : ℕ) (cycleLength : Fin m → ℕ)\n        (vertex : (i : Fin m) → Fin (cycleLength i) → Fin n)\n        (color : Fin m → Fin k),\n        let usesEdge : Fin m → Fin n → Fin n → Prop :=\n          fun i u v =>\n            ∃ a b : Fin (cycleLength i),\n              b.val = (a.val + 1) % cycleLength i ∧\n                ((vertex i a = u ∧ vertex i b = v) ∨\n                  (vertex i a = v ∧ vertex i b = u))\n        (∀ i : Fin m,\n          4 ≤ cycleLength i ∧ Even (cycleLength i) ∧ Function.Injective (vertex i)) ∧\n        (∀ u v : Fin n, G.Adj u v ↔ ∃ i : Fin m, usesEdge i u v) ∧\n        (∀ (i j : Fin m) (u v : Fin n), usesEdge i u v → usesEdge j u v → i = j) ∧\n        (∀ (i j : Fin m), i ≠ j → color i = color j →\n          ∀ (a : Fin (cycleLength i)) (b : Fin (cycleLength j)), vertex i a ≠ vertex j b)\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (decAdj : DecidableRel G.Adj),\n    letI : DecidableRel G.Adj := decAdj\n    G.Connected ∧\n      (∀ v : Fin n, (G.neighborFinset v).card = 4) ∧\n      (∃ k : ℕ, hasDecomposition n G k) ∧\n      ¬ hasDecomposition n G 3\n",
+    "state": "preparing",
+    "target_digest": "7b392016384ae36797d515fa6d713972a2c614f414e5ef067a82d6eba1355ac6"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness requires a nonempty vertex set. Fewer than five vertices cannot supply four distinct neighbors per vertex.",
+      "clause": "connected-four-regular-witness",
+      "conclusion": "The outer existential supplies the same connected four-regular graph to the decomposition and palette clauses.",
+      "definitions": "The type of simple graphs gives symmetric, irreflexive adjacency. A finite index type represents the vertex set.",
+      "dependencies": "Any finite vertex set can be relabeled, and adjacency on it can be decided classically to count neighbors.",
+      "hypotheses": "Connectedness follows the convention in the introduction. Every vertex must have exactly four distinct neighbors.",
+      "nonvacuity": "The graph size has no upper bound. The census through order twenty supplies evidence about a finite range.",
+      "quantifiers": "The proposition chooses one finite vertex count and one graph, then requires the degree condition at every vertex.",
+      "scope_and_credit": "The word respectively assigns degree four to the first arm of Question Two posed by Diko and Mazák.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-two cycles in the paper’s multigraph convention are excluded here by the simple graph condition.",
+      "clause": "even-simple-cycle",
+      "conclusion": "With the adjacency clause, these cyclic lists represent the connected two-regular subgraphs of even length.",
+      "definitions": "Successive positions are computed modulo the length, which includes the edge from the last position back to the first.",
+      "dependencies": "Symmetric endpoint matching makes orientation immaterial. Enumerating a connected two-regular subgraph cyclically recovers a list.",
+      "hypotheses": "Length at least four and injectivity rule out loops, doubled edges, and repeated vertices within a cycle.",
+      "nonvacuity": "The empty family cannot cover a connected four-regular graph. The edge coverage clause requires actual cycles.",
+      "quantifiers": "Each member of the finite family has an injective cyclic vertex list with an even length of at least four.",
+      "scope_and_credit": "The cycle definition is from page one. The restriction to simple graphs comes from Question Two on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The symmetric edge test identifies the two endpoint orders of the same edge. Nonadjacent pairs cannot occur in a list.",
+      "clause": "partition-of-all-edges",
+      "conclusion": "Each graph edge belongs to exactly one cycle, and each edge used by a cycle belongs to the graph.",
+      "definitions": "Adjacency is equivalent to membership in at least one cyclic edge list. Uniqueness forces the index of the list.",
+      "dependencies": "Cycle length and injectivity make a list represent a simple cycle. These two clauses enforce partition across lists.",
+      "hypotheses": "Cycles may meet at vertices. The partition condition forbids shared edges, while the coloring condition handles shared vertices.",
+      "nonvacuity": "Both directions of coverage rule out giving a decomposition of a proper subgraph as a witness.",
+      "quantifiers": "The coverage equivalence ranges over every vertex pair, and uniqueness ranges over every pair of cycle indices.",
+      "scope_and_credit": "The first paragraph of the paper defines cycle decomposition as every edge belonging to exactly one cycle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-size palette cannot color the nonempty cycle family of a connected four-regular graph.",
+      "clause": "palette-assignment",
+      "conclusion": "A valid assignment gives every cycle exactly one available color. Colors outside the image are permitted.",
+      "definitions": "A function from the finite cycle index set to the finite color index set models an assignment into the palette.",
+      "dependencies": "An injective renumbering of color labels preserves equality of colors and the disjointness condition.",
+      "hypotheses": "The function is accompanied by the edge coverage, evenness, and same-color vertex disjointness conditions.",
+      "nonvacuity": "A finite decomposition always admits a finite palette by assigning a separate color to each cycle.",
+      "quantifiers": "For a fixed palette size and graph, the predicate chooses the whole family of cycles and a color for every cycle.",
+      "scope_and_credit": "The palette and the permission to leave colors unused come from the definition on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unused or singleton color class satisfies the rule. Cycles sharing even one vertex require different colors.",
+      "clause": "same-color-vertex-disjointness",
+      "conclusion": "The predicate groups the cycles into color classes whose members are pairwise vertex-disjoint.",
+      "definitions": "Vertex disjointness states that no vertex of one list equals any vertex of the other list.",
+      "dependencies": "The cycle indices and lists come from the same existential family as the color function and partition.",
+      "hypotheses": "Equality of colors triggers the rule for distinct cycles. Different colors may occur on cycles with common vertices.",
+      "nonvacuity": "The color condition can fail for a palette even when an uncolored edge partition exists.",
+      "quantifiers": "The rule quantifies over every pair of distinct cycle indices of equal color and all positions in the two lists.",
+      "scope_and_credit": "Page two defines colored decompositions by distinct colors for cycles that share a vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper assigns infinite index to graphs with no decomposition. They fail this existence clause.",
+      "clause": "decomposition-exists",
+      "conclusion": "This clause ensures the finite even cycle decomposition index required in Question Two.",
+      "definitions": "A finite partition can assign a distinct color to each cycle, making a finite palette available.",
+      "dependencies": "A finite palette is available by labeling cycles with their own distinct indices.",
+      "hypotheses": "All cycles in the partition are even and share no edges. The graph and the partition are finite.",
+      "nonvacuity": "Failure of the three-color predicate alone would allow graphs with no decomposition and an infinite index.",
+      "quantifiers": "The palette is existentially quantified for the already chosen graph, so the witness decomposition belongs to that graph.",
+      "scope_and_credit": "Page nine explicitly says admitting an ecd. The convention for infinite index appears on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index exactly four satisfies the bound. The proposition permits higher finite index and sets no order limit.",
+      "clause": "minimum-at-least-four",
+      "conclusion": "Every palette of size at most three embeds into a three-color palette. Excluding it gives a minimum of at least four.",
+      "definitions": "The index is the least size of a palette admitting a valid colored decomposition, minimized across all decompositions.",
+      "dependencies": "An injective embedding of a smaller palette into the three-color palette preserves equality of color labels.",
+      "hypotheses": "The existence clause makes the index finite. The color assignment function permits unused colors.",
+      "nonvacuity": "The existence clause excludes infinite index. A single decomposition using four colors cannot establish a lower bound.",
+      "quantifiers": "Negating the decomposition predicate excludes every choice of cycles and coloring with three available colors on the same graph.",
+      "scope_and_credit": "This is the first threshold in Question Two. The separately quantified six-regular arm has threshold five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2f5c7bef5f27651d3b459d4eb2631c3a093321b9b2debcff6fb22c56caa6988",
+  "repository": "lean4human/L4H-20261211-101716-3A9D-FourRegularGraphWithEvenCycleDecompositionIndexAtLeastFour",
+  "reviewer_operation": "site-review-o1aOAPFmOSVeh9zAXI_M1yqWSGZboZrU5M575c6gAjo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for the complete degree-four arm of Question Two. They encode the finite connected simple graph setting, exact regularity, simple even cycles, the entire edge partition, same-color vertex disjointness, and unused colors. The same graph has an even cycle decomposition and has no three-color one, which gives the stated lower bound on its finite index. The separate degree-six arm has its own witness and threshold. The census is limited to graphs of small order.",
+  "source_digest": "31c6bada28f81a4d1d74faf75b090e5269e975c8d6839c5ca298219a0ecc1651",
+  "target_id": "proposition"
+}
